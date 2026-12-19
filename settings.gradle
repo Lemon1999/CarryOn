@@ -47,4 +47,5 @@ if (System.getenv('BUILD_NUMBER') != null && System.getenv('TAG_NAME') == null) 
 }
 
 rootProject.name = 'CarryOn'
-include("Common", "Fabric", "NeoForge", "Forge")
+// This branch builds Fabric only. Common sources are compiled directly by Fabric.
+include("Fabric")

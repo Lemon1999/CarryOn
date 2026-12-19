@@ -22,6 +22,7 @@ package tschipp.carryon;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
@@ -36,7 +37,7 @@ public class CarryOnFabricClientMod implements ClientModInitializer
 	@Override
 	public void onInitializeClient()
 	{
-		CarryOnKeybinds.registerKeybinds(KeyMappingHelper::registerKeyMapping);
+		CarryOnKeybinds.registerKeybinds(key -> KeyMappingHelper.registerKeyMapping(key, KeyMappingContext.IN_GAME));
 		ClientEvents.registerEvents();
 		CarryOnCommon.registerClientPackets(true);
 	}

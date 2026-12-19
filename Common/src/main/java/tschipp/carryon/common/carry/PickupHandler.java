@@ -184,7 +184,9 @@ public class PickupHandler {
         level.removeBlock(pos, false);
 
         CarryOnDataManager.setCarryData(player, carry);
-        level.playSound(null, pos, state.getSoundType().getHitSound(), SoundSource.BLOCKS, 1.0f, 0.5f);
+        var hitSound = state.getSounds(level).hitSound();
+        if (hitSound.isPresent())
+            level.playSound(null, pos, hitSound.get().value(), SoundSource.BLOCKS, 1.0f, 0.5f);
         player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
         if (!player.isCreative() || Constants.COMMON_CONFIG.settings.slownessInCreative)
             player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100000000, CarryOnCommon.potionLevel(carry, player), false, false));

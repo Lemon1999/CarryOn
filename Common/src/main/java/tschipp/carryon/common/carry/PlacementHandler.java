@@ -113,8 +113,11 @@ public class PlacementHandler
 		level.updateNeighborsAt(pos.relative(Direction.DOWN), level.getBlockState(pos.relative(Direction.DOWN)).getBlock());
 		carry.clear();
 		CarryOnDataManager.setCarryData(player, carry);
-		player.playSound(state.getSoundType().getPlaceSound(), 1.0f, 0.5f);
-		level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 0.5f);
+		var placeSound = state.getSounds(level).placeSound();
+		if (placeSound.isPresent()) {
+			player.playSound(placeSound.get().value(), 1.0f, 0.5f);
+			level.playSound(null, pos, placeSound.get().value(), SoundSource.BLOCKS, 1.0f, 0.5f);
+		}
 		player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
 		player.removeEffect(MobEffects.SLOWNESS);
 		return true;

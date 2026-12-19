@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.0-alpha.1] - Unofficial Fabric port (unverified)
+
+- Target Minecraft 26.4 and Fabric; update build dependencies.
+- Migrate command permission checks and block pickup/placement sounds.
+- Keep Forge and NeoForge source for reference; exclude them from this build.
+- Compilation and gameplay testing are pending.
+
 ## [2.12.2] - 2026-11-09
 
 - Actually fixed compatibility with Neoforge >= 26.3.0.37-beta (Thanks to [lunan0va](https://github.com/lunan0va) for the PR!)

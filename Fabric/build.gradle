@@ -1,5 +1,5 @@
 plugins {
-    id 'multiloader-loader'
+    id 'multiloader-common'
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
@@ -18,12 +18,18 @@ repositories {
 }
 
 
+// Compile shared sources against the same Minecraft/Fabric classpath.
+// Do not configure the old NeoForge Common project or the upstream publishing plugin.
+sourceSets.main.java.srcDir(rootProject.file("Common/src/main/java"))
+sourceSets.main.resources.srcDir(rootProject.file("Common/src/main/resources"))
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 
     compileOnly("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") {
         exclude(group: "net.fabricmc.fabric-api")
@@ -32,7 +38,7 @@ dependencies {
 }
 
 loom {
-    def aw = project(':Common').file("src/main/resources/${mod_id}.accesswidener")
+    def aw = rootProject.file("Common/src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
     }
